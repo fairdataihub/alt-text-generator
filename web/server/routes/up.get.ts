@@ -1,3 +1,1 @@
-export default defineEventHandler(async (_event) => {
-  return "Looks good! :)";
-});
+export default defineEventHandler(() => "Looks good! :)");

@@ -159,6 +159,7 @@ def validate_url(url: str) -> None:
             ipaddress.ip_network("192.168.0.0/16"),    # IPv4 private
             ipaddress.ip_network("127.0.0.0/8"),       # IPv4 loopback
             ipaddress.ip_network("169.254.0.0/16"),    # IPv4 link-local
+            ipaddress.ip_network("100.64.0.0/10"),     # IPv4 CGNAT (Tailscale), not covered by is_private
             ipaddress.ip_network("::1/128"),            # IPv6 loopback
             ipaddress.ip_network("fc00::/7"),           # IPv6 unique local
             ipaddress.ip_network("fe80::/10"),          # IPv6 link-local

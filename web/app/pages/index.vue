@@ -1,52 +1,63 @@
 <script setup lang="ts">
-import { validateImageUrl } from "~/utils/urlValidation";
+const toast = useToast();
 
-const imageUrl = ref("https://cdn.fairdataihub.org/gallery/2024-07-14%20-%20BOSC%202024%20Conference/PXL_20230724_170941285.jpg");
+const imageUrl = ref(
+  "https://cdn.fairdataihub.org/gallery/2024-07-14%20-%20BOSC%202024%20Conference/PXL_20230724_170941285.jpg",
+);
 const prompt = ref("");
 const loading = ref(false);
 const result = ref("");
 const error = ref("");
+const previewFailed = ref(false);
+
+// Only load a preview once the URL is valid, not on every partial edit
+const previewUrl = computed(() => {
+  const validation = validateImageUrl(imageUrl.value);
+
+  return validation.isValid ? validation.url : "";
+});
+
+// The messages and alt text on screen belong to the previous image
+watch(imageUrl, () => {
+  previewFailed.value = false;
+  error.value = "";
+  result.value = "";
+});
 
 const generateAltText = async () => {
-  // Clear previous errors
   error.value = "";
   result.value = "";
 
-  // Validate URL is provided
-  if (!imageUrl.value || !imageUrl.value.trim()) {
-    error.value = "Please enter an image URL";
-    return;
-  }
-
-  // Validate URL format and safety
-  const validation = validateImageUrl(imageUrl.value.trim());
+  const validation = validateImageUrl(imageUrl.value);
   if (!validation.isValid) {
-    error.value = validation.error || "Invalid image URL";
+    error.value = validation.error;
+
     return;
   }
 
   loading.value = true;
 
   try {
-    const response = await $fetch<string>("/api/generate", {
-      method: "GET",
+    result.value = await $fetch<string>("/api/generate", {
       query: {
-        imageUrl: imageUrl.value.trim(),
-        ...(prompt.value && { prompt: prompt.value.trim() }),
+        imageUrl: validation.url,
+        ...(prompt.value.trim() && { prompt: prompt.value.trim() }),
       },
+      responseType: "text",
     });
-
-    result.value = response;
-  } catch (err: any) {
-    error.value = err.message || "Failed to generate alt text";
+  } catch (err) {
+    error.value = getErrorMessage(err);
   } finally {
     loading.value = false;
   }
 };
 
 const copyToClipboard = async () => {
-  if (result.value && typeof navigator !== "undefined" && navigator.clipboard) {
+  try {
     await navigator.clipboard.writeText(result.value);
+    toast.add({ title: "Copied to clipboard", color: "success" });
+  } catch {
+    toast.add({ title: "Could not copy to clipboard", color: "error" });
   }
 };
 </script>
@@ -80,7 +91,8 @@ const copyToClipboard = async () => {
                   color="neutral"
                   variant="ghost"
                   icon="i-heroicons-x-mark"
-                  :padded="false"
+                  :disabled="loading"
+                  aria-label="Clear image URL"
                   @click="imageUrl = ''"
                 />
               </template>
@@ -100,7 +112,8 @@ const copyToClipboard = async () => {
                   color="neutral"
                   variant="ghost"
                   icon="i-heroicons-x-mark"
-                  :padded="false"
+                  :disabled="loading"
+                  aria-label="Clear prompt"
                   @click="prompt = ''"
                 />
               </template>
@@ -120,17 +133,21 @@ const copyToClipboard = async () => {
 
       <UAlert v-if="error" color="error" variant="soft" :title="error" />
 
-      <div v-if="imageUrl || result" class="grid gap-6 md:grid-cols-2">
-        <UCard v-if="imageUrl">
+      <div v-if="previewUrl || result" class="grid gap-6 md:grid-cols-2">
+        <UCard v-if="previewUrl">
           <template #header>
             <h3 class="text-lg font-semibold">Image Preview</h3>
           </template>
           <div class="flex items-center justify-center">
+            <p v-if="previewFailed" class="text-sm text-gray-600">
+              Failed to load image. Please check the URL.
+            </p>
             <img
-              :src="imageUrl"
+              v-else
+              :src="previewUrl"
               alt="Preview"
               class="max-h-96 w-full rounded-lg object-contain"
-              @error="error = 'Failed to load image. Please check the URL.'"
+              @error="previewFailed = true"
             />
           </div>
         </UCard>

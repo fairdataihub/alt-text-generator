@@ -8,8 +8,7 @@ A simple Nuxt.js web application that acts as a proxy for the Python alt text ge
 
 You will need the following installed on your system:
 
-- Node.js (v22.20.0 recommended via Volta)
-- Yarn
+- Node.js 26 and pnpm 12 (both pinned in `mise.toml`; run `mise install`)
 - Python server running (see main project README)
 
 ### Setup
@@ -17,27 +16,27 @@ You will need the following installed on your system:
 1. Install the dependencies
 
    ```bash
-   yarn install
+   pnpm install
    ```
 
 2. Configure the Python server URL (optional)
 
-   The web app connects to the Python server at `http://localhost:5000` by default. To use a different URL, create a `.env` file:
+   The web app connects to the Python server at `http://localhost:23711` by default. To use a different URL, create a `.env` file:
 
    ```bash
    cp .env.example .env
    ```
 
-   Then edit `.env` and set `PYTHON_SERVER_URL` to your Python server URL:
+   Then edit `.env` and set `API_SERVER_URL` to your Python server URL:
 
    ```env
-   PYTHON_SERVER_URL=http://localhost:5000
+   API_SERVER_URL=http://localhost:23711
    ```
 
 3. Start the development server
 
    ```bash
-   yarn dev
+   pnpm dev
    ```
 
 4. Open the application in your browser
@@ -68,11 +67,13 @@ curl "http://localhost:3000/api/generate?imageUrl=https://example.com/image.jpg&
 
 ### Available Scripts
 
-- `yarn dev` - Start development server
-- `yarn build` - Build for production
-- `yarn preview` - Preview production build
-- `yarn lint` - Run linter
-- `yarn lint:fix` - Fix linting issues
+- `pnpm dev` - Start development server
+- `pnpm build` - Build for production
+- `pnpm preview` - Preview production build
+- `pnpm lint` - Run Oxlint
+- `pnpm lint:fix` - Fix linting issues
+- `pnpm format` - Format with Oxfmt
+- `pnpm format:check` - Check formatting
 
 ### UI
 

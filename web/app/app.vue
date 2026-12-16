@@ -1,8 +1,4 @@
 <script setup lang="ts">
-const colorMode = useColorMode();
-// Force light mode
-colorMode.preference = "light";
-
 useHead({
   htmlAttrs: {
     lang: "en",
@@ -26,17 +22,12 @@ useHead({
   meta: [
     { charset: "utf-8" },
     { name: "viewport", content: "width=device-width, initial-scale=1" },
-    {
-      name: "theme-color",
-      content: colorMode.value === "dark" ? "#111827" : "white",
-      key: "theme-color",
-    },
+    { name: "theme-color", content: "white" },
   ],
 });
 
 useSeoMeta({
   title: "Alt Text Generator | FAIR Data Innovations Hub",
-  titleTemplate: "Alt Text Generator",
   description: "Generate alt text for images using AI",
   ogUrl: "https://alt.fairdataihub.org",
   twitterCard: "summary_large_image",

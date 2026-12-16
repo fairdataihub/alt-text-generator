@@ -6,9 +6,9 @@
   "editor.formatOnSave": true,
   "editor.tabSize": 2,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
+    "source.fixAll.oxc": "explicit"
   },
-  "eslint.useFlatConfig": true,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "vue.codeActions.enabled": false,
   "editor.hover.enabled": true,
   "editor.quickSuggestions": {

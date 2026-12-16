@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortTailwindcss": {
+    "stylesheet": "./app/assets/css/main.css"
+  },
+  "ignorePatterns": [
+    ".nuxt",
+    ".output",
+    "dist",
+    "public",
+    "config",
+    "pnpm-lock.yaml"
+  ]
+}

@@ -1,5 +1,5 @@
-@import "@nuxt/ui";
 @import "tailwindcss";
+@import "@nuxt/ui";
 @plugin '@tailwindcss/typography';
 
 @theme {
@@ -11,11 +11,6 @@
   --auth-color-gray-200: 229 231 235;
   --auth-color-gray-900: 17 24 39;
   --auth-color-gray-950: 3 7 18;
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @theme inline {
@@ -35,7 +30,6 @@
 }
 
 :root {
-  --ui-radius: var(--radius-lg);
   --ui-container: var(--container-7xl);
   --ui-primary: var(--ui-color-primary-500);
 }
