@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^3.14.0",
-    "@faker-js/faker": "^9.4.0",
+    "@faker-js/faker": "^10.5.0",
     "@nuxt/devtools": "2.5.0",
     "@nuxt/eslint": "^1.9.0",
     "@nuxt/ui": "^4.0.0",
